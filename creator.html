@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Creator | DA Noctis Studio</title>
+<meta name="description" content="David Augustine — founder of DA Noctis Studio, writer, creator of Shadowbound: The Black Heart and Noctis AI."/>
+<meta name="author" content="David Augustine"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#030306;--purple:#7c3aed;--purple-soft:#a78bfa;--purple-glow:rgba(124,58,237,.4);
+  --gold:#d4af37;--gold-soft:#f0d78c;--text:#f4f4f5;--muted:#9ca3af;
+  --border:rgba(255,255,255,.07);--radius:18px;
+  --font:'Inter',system-ui,sans-serif;--serif:'Playfair Display',Georgia,serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;min-height:100vh}
+
+#cr-intro{position:fixed;inset:0;z-index:9000;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1.1s ease,visibility 1.1s}
+#cr-intro.done{opacity:0;visibility:hidden;pointer-events:none}
+.cr-mist{position:absolute;width:60vmin;height:60vmin;border-radius:50%;background:radial-gradient(circle,rgba(88,28,135,.5),transparent 70%);filter:blur(70px);opacity:0;animation:crMist 1.8s ease .25s forwards}
+@keyframes crMist{to{opacity:.8}}
+.cr-ring{position:absolute;width:min(180px,42vw);height:min(180px,42vw);border-radius:50%;border:1px solid rgba(167,139,250,.25);opacity:0;animation:crRing 1.4s ease 1s forwards}
+@keyframes crRing{to{opacity:1}}
+.cr-sil{width:min(140px,36vw);height:min(140px,36vw);border-radius:50%;background:radial-gradient(circle at 35% 30%,#2a1a3e 0%,#0a0610 70%);border:1px solid rgba(167,139,250,.3);box-shadow:0 0 40px rgba(124,58,237,.35),inset 0 0 30px rgba(124,58,237,.15);opacity:0;transform:scale(.9);animation:crSil 1.3s cubic-bezier(.22,1,.36,1) 1.2s forwards;position:relative;z-index:2;overflow:hidden}
+.cr-sil::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 40%,rgba(212,175,55,.08));border-radius:50%}
+.cr-sil-inner{position:absolute;bottom:12%;left:50%;transform:translateX(-50%);width:55%;height:55%;background:radial-gradient(ellipse at 50% 0%,rgba(167,139,250,.25),transparent 70%);border-radius:50% 50% 40% 40%}
+@keyframes crSil{to{opacity:1;transform:scale(1)}}
+.cr-intro-label{margin-top:1.5rem;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);opacity:0;animation:crIn 1s ease 2s forwards;z-index:2}
+.cr-intro-name{font-family:var(--serif);font-size:clamp(1.5rem,4.5vw,2.2rem);font-weight:600;letter-spacing:.06em;margin-top:.4rem;opacity:0;animation:crIn 1s ease 2.3s forwards;z-index:2;background:linear-gradient(180deg,#fff,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+@keyframes crIn{to{opacity:1}}
+
+#cr-main{opacity:0;transition:opacity 1s ease}
+#cr-main.visible{opacity:1}
+#cr-bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+.mist{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:1;opacity:.28}
+.mist-1{width:55vw;height:55vw;max-width:700px;top:-18%;left:-12%;background:radial-gradient(circle,rgba(124,58,237,.45),transparent 70%);animation:drift 36s ease-in-out infinite alternate}
+.mist-2{width:48vw;height:48vw;max-width:560px;bottom:-16%;right:-10%;background:radial-gradient(circle,rgba(91,33,182,.35),transparent 70%);animation:drift 42s ease-in-out infinite alternate-reverse;opacity:.22}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(7%,10%) scale(1.1)}}
+.content{position:relative;z-index:10}
+
+.cr-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;background:rgba(3,3,6,.55);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border-bottom:1px solid transparent;transition:border .3s,background .3s}
+.cr-nav.scrolled{border-bottom-color:var(--border);background:rgba(3,3,6,.9)}
+.cr-nav a{color:var(--muted);text-decoration:none;font-size:.85rem;transition:color .25s}
+.cr-nav a:hover{color:var(--text)}
+.cr-nav .back{color:var(--gold-soft);font-weight:500}
+.cr-nav .brand{font-size:.9rem;font-weight:600}
+
+.hero{min-height:75vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7rem 1.5rem 3rem}
+.hero .page-label{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:.6rem}
+.hero h1{font-family:var(--serif);font-size:clamp(2rem,5.5vw,3.2rem);font-weight:600;letter-spacing:.08em;margin-bottom:.5rem;background:linear-gradient(180deg,#fff,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero .sub{color:var(--muted);font-size:1.05rem;margin-bottom:1.5rem;font-style:italic}
+.hero .intro-line{color:var(--muted);max-width:440px;font-size:.95rem;line-height:1.7}
+
+.profile-wrap{display:grid;grid-template-columns:minmax(140px,200px) 1fr;gap:2rem;align-items:center;max-width:800px;margin:0 auto 2rem}
+@media(max-width:640px){.profile-wrap{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.profile-visual{width:min(180px,45vw);height:min(180px,45vw);border-radius:50%;background:radial-gradient(circle at 35% 30%,#2a1a3e 0%,#0a0610 70%);border:1px solid rgba(167,139,250,.35);box-shadow:0 0 50px rgba(124,58,237,.3),inset 0 0 40px rgba(124,58,237,.12);position:relative;overflow:hidden}
+.profile-visual::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 45%,rgba(212,175,55,.1));border-radius:50%}
+.profile-visual .sil{position:absolute;bottom:10%;left:50%;transform:translateX(-50%);width:58%;height:58%;background:radial-gradient(ellipse at 50% 0%,rgba(167,139,250,.3),transparent 70%);border-radius:50% 50% 40% 40%}
+.profile-card{background:rgba(12,12,18,.75);border:1px solid var(--border);border-radius:20px;padding:1.85rem;backdrop-filter:blur(14px)}
+.profile-card h2{font-family:var(--serif);font-size:clamp(1.4rem,3vw,1.85rem);margin-bottom:.35rem}
+.profile-card .role{color:var(--gold-soft);font-size:.88rem;margin-bottom:.75rem;letter-spacing:.04em}
+.profile-card .tags{font-size:.9rem;color:var(--muted);margin-bottom:1rem}
+.profile-card .edu{font-size:.85rem;color:var(--purple-soft);border-top:1px solid var(--border);padding-top:.85rem;margin-top:.5rem}
+.profile-card .edu strong{color:var(--text);font-weight:500;display:block;margin-bottom:.2rem}
+.profile-card .creates{font-size:.85rem;color:var(--muted);margin-top:.75rem}
+.profile-card .creates span{color:var(--text)}
+
+section{padding:4rem 1.5rem;max-width:960px;margin:0 auto}
+.sec-label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--purple-soft);margin-bottom:.55rem;display:block}
+.sec-title{font-family:var(--serif);font-size:clamp(1.5rem,3.2vw,2.1rem);font-weight:600;margin-bottom:1rem}
+.sec-desc{color:var(--muted);max-width:540px;margin-bottom:1.75rem;font-size:1.02rem;line-height:1.75}
+.glass{background:rgba(12,12,18,.7);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;backdrop-filter:blur(12px)}
+
+.progress-chain{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 0;margin:2rem 0}
+.prog-item{background:rgba(12,12,18,.7);border:1px solid var(--border);border-radius:12px;padding:.85rem 1.15rem;font-size:.88rem;font-weight:500;opacity:0;transform:translateY(12px);transition:all .5s}
+.prog-item.visible{opacity:1;transform:translateY(0)}
+.prog-arrow{color:var(--purple-soft);font-size:1.1rem;padding:0 .35rem;opacity:.6}
+
+.create-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem}
+.create-card{background:rgba(12,12,18,.65);border:1px solid var(--border);border-radius:14px;padding:1.25rem;transition:all .35s;text-align:center}
+.create-card:hover{transform:translateY(-3px);border-color:rgba(167,139,250,.35);box-shadow:0 0 20px rgba(124,58,237,.1)}
+.create-card .num{font-size:.68rem;letter-spacing:.1em;color:var(--gold-soft);margin-bottom:.4rem}
+.create-card h3{font-size:.95rem;font-weight:600}
+
+.worlds-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.15rem}
+.world-card{background:rgba(12,12,18,.7);border:1px solid var(--border);border-radius:18px;padding:1.6rem;backdrop-filter:blur(10px);transition:all .4s}
+.world-card:hover{transform:translateY(-4px);border-color:rgba(167,139,250,.4);box-shadow:0 12px 36px rgba(0,0,0,.35)}
+.world-card h3{font-family:var(--serif);font-size:1.15rem;margin-bottom:.4rem}
+.world-card p{color:var(--muted);font-size:.9rem;margin-bottom:1.1rem;line-height:1.6}
+.world-card a{font-size:.88rem;color:var(--gold-soft);text-decoration:none;font-weight:500}
+
+.philosophy-center{text-align:center;padding:2.5rem 1.5rem}
+.philosophy-center .quote{font-family:var(--serif);font-size:clamp(1.35rem,3.5vw,1.9rem);letter-spacing:.03em;line-height:1.4;margin:1.25rem 0;background:linear-gradient(180deg,#e9d5ff,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.philosophy-center p{color:var(--muted);max-width:480px;margin:0 auto;font-size:1.02rem;line-height:1.75}
+
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.15rem}
+.principle{background:rgba(12,12,18,.7);border:1px solid var(--border);border-radius:16px;padding:1.5rem;backdrop-filter:blur(10px);transition:all .35s}
+.principle:hover{border-color:rgba(167,139,250,.35)}
+.principle h3{font-size:1rem;color:var(--gold-soft);margin-bottom:.5rem}
+.principle p{color:var(--muted);font-size:.9rem;line-height:1.6}
+
+.timeline{position:relative;padding-left:2rem;max-width:480px;margin:0 auto}
+.timeline::before{content:'';position:absolute;left:7px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--purple),rgba(124,58,237,.1))}
+.t-item{position:relative;padding:1rem 0 1.5rem;opacity:0;transform:translateX(-10px);transition:opacity .55s,transform .55s}
+.t-item.visible{opacity:1;transform:translateX(0)}
+.t-item::before{content:'';position:absolute;left:-2rem;top:1.2rem;width:12px;height:12px;border-radius:50%;background:var(--purple);box-shadow:0 0 12px var(--purple);border:2px solid #0a0a10}
+.t-item .when{font-size:.75rem;letter-spacing:.08em;color:var(--gold-soft);margin-bottom:.25rem}
+.t-item h4{font-size:1rem;margin-bottom:.2rem}
+.t-item p{font-size:.88rem;color:var(--muted)}
+
+.final-cta{text-align:center;padding:3rem 2rem;background:rgba(12,12,18,.65);border:1px solid var(--border);border-radius:24px;backdrop-filter:blur(14px);position:relative;overflow:hidden}
+.final-cta::before{content:'';position:absolute;top:-40%;left:50%;transform:translateX(-50%);width:70%;height:70%;background:radial-gradient(ellipse,rgba(124,58,237,.25),transparent 70%);pointer-events:none}
+.final-cta h2{font-family:var(--serif);font-size:clamp(1.4rem,3vw,1.9rem);margin-bottom:.5rem;position:relative}
+.final-cta p{color:var(--muted);margin-bottom:1.75rem;position:relative}
+.btns{display:flex;gap:.85rem;flex-wrap:wrap;justify-content:center;position:relative}
+
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.8rem 1.55rem;border-radius:999px;font-size:.9rem;font-weight:500;text-decoration:none;transition:all .35s cubic-bezier(.22,1,.36,1);border:none;font-family:inherit;cursor:pointer}
+.btn-primary{background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff;box-shadow:0 4px 22px var(--purple-glow)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px var(--purple-glow)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:rgba(167,139,250,.4);background:rgba(124,58,237,.08)}
+
+footer{border-top:1px solid var(--border);padding:2rem 1.5rem;text-align:center;color:var(--muted);font-size:.85rem}
+footer a{color:var(--gold-soft);text-decoration:none}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:600px){
+  .cr-nav{padding:.9rem 1.15rem}
+  .hero{padding:6rem 1.2rem 2.5rem;min-height:60vh}
+  section{padding:3rem 1.15rem}
+  .create-grid{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  #cr-intro{transition:none}
+  .cr-mist,.cr-ring,.cr-sil,.cr-intro-label,.cr-intro-name{animation:none;opacity:1;transform:none}
+  .reveal,.prog-item,.t-item{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<div id="cr-intro">
+  <div class="cr-mist"></div>
+  <div class="cr-ring"></div>
+  <div class="cr-sil"><div class="cr-sil-inner"></div></div>
+  <div class="cr-intro-label">The Creator</div>
+  <div class="cr-intro-name">DAVID AUGUSTINE</div>
+</div>
+
+<div id="cr-main">
+<canvas id="cr-bg"></canvas>
+<div class="mist mist-1"></div>
+<div class="mist mist-2"></div>
+
+<div class="content">
+<nav class="cr-nav" id="cr-nav">
+  <a href="index.html" class="back">← DA Noctis Studio</a>
+  <span class="brand">The Creator</span>
+  <a href="studio.html">Studio</a>
+</nav>
+
+<header class="hero">
+  <div class="page-label">Behind the words. Behind the worlds.</div>
+  <h1>THE CREATOR</h1>
+  <p class="sub">Every world begins with an idea. Every idea begins with someone willing to create it.</p>
+</header>
+
+<section>
+  <div class="profile-wrap reveal">
+    <div class="profile-visual" aria-hidden="true"><div class="sil"></div></div>
+    <div class="profile-card">
+      <h2>David Augustine</h2>
+      <div class="role">Founder · Writer · Creator</div>
+      <div class="tags">DA Noctis Studio</div>
+      <div class="creates">Creator of <span>Shadowbound: The Black Heart</span> · <span>Noctis AI</span></div>
+      <div class="edu">
+        <strong>Software Engineering</strong>
+        B.Eng. Software Engineering — In Progress
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="sec-label reveal">The Story</span>
+  <h2 class="sec-title reveal">How it began</h2>
+  <div class="glass reveal">
+    <p class="sec-desc" style="margin:0">DA Noctis Studio began with a simple idea: turn words, ideas, and imagination into something people can experience.</p>
+    <p style="color:var(--muted);margin-top:1rem;line-height:1.75">David built DA Noctis Studio as a creative space combining writing, storytelling, technology, design, worldbuilding, and digital experiences — a place where commercial craft and creative worlds can exist together.</p>
+  </div>
+</section>
+
+<section>
+  <span class="sec-label reveal">From Words to Worlds</span>
+  <h2 class="sec-title reveal">The creative progression</h2>
+  <div class="progress-chain">
+    <div class="prog-item" style="transition-delay:.05s">Idea</div>
+    <span class="prog-arrow">↓</span>
+    <div class="prog-item" style="transition-delay:.1s">Words</div>
+    <span class="prog-arrow">↓</span>
+    <div class="prog-item" style="transition-delay:.15s">Story</div>
+    <span class="prog-arrow">↓</span>
+    <div class="prog-item" style="transition-delay:.2s">World</div>
+    <span class="prog-arrow">↓</span>
+    <div class="prog-item" style="transition-delay:.25s">Experience</div>
+  </div>
+</section>
+
+<section>
+  <span class="sec-label reveal">What I Create</span>
+  <h2 class="sec-title reveal">The work</h2>
+  <div class="create-grid">
+    <div class="create-card reveal"><div class="num">01</div><h3>SEO & Blog Writing</h3></div>
+    <div class="create-card reveal"><div class="num">02</div><h3>Website Content</h3></div>
+    <div class="create-card reveal"><div class="num">03</div><h3>Brand Storytelling</h3></div>
+    <div class="create-card reveal"><div class="num">04</div><h3>Creative Writing</h3></div>
+    <div class="create-card reveal"><div class="num">05</div><h3>Story Development</h3></div>
+    <div class="create-card reveal"><div class="num">06</div><h3>Worldbuilding</h3></div>
+  </div>
+</section>
+
+<section>
+  <span class="sec-label reveal">The Worlds</span>
+  <h2 class="sec-title reveal">Major creations</h2>
+  <div class="worlds-grid">
+    <div class="world-card reveal">
+      <h3>Shadowbound: The Black Heart</h3>
+      <p>The world where the story began — dark fantasy, rifts, and a vessel chosen by something ancient.</p>
+      <a href="shadowbound.html">Enter Shadowbound →</a>
+    </div>
+    <div class="world-card reveal">
+      <h3>Noctis AI</h3>
+      <p>The guide built to help visitors navigate the studio — calm, contextual, and part of the world.</p>
+      <a href="index.html">Meet Noctis →</a>
+    </div>
+    <div class="world-card reveal">
+      <h3>DA Noctis Studio</h3>
+      <p>The creative studio bringing the pieces together — writing, craft, and experience.</p>
+      <a href="studio.html">Explore the Studio →</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="glass philosophy-center reveal">
+    <span class="sec-label">Creator Philosophy</span>
+    <p class="quote">EVERY GREAT STORY STARTS WITH ONE WORD.</p>
+    <p>Powerful ideas do not begin fully formed. They begin as a word. Then a thought. Then a story. Then something real.</p>
+  </div>
+</section>
+
+<section>
+  <span class="sec-label reveal">Principles</span>
+  <div class="principles">
+    <div class="principle reveal">
+      <h3>Create with Purpose</h3>
+      <p>Every project should have a reason to exist.</p>
+    </div>
+    <div class="principle reveal">
+      <h3>Build with Curiosity</h3>
+      <p>Good ideas grow when you keep asking what comes next.</p>
+    </div>
+    <div class="principle reveal">
+      <h3>Make It Mean Something</h3>
+      <p>Technology and design matter most when they create an experience people remember.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="sec-label reveal">The Builder</span>
+  <h2 class="sec-title reveal">Writer · Builder · Creator</h2>
+  <div class="glass reveal">
+    <p style="color:var(--muted);line-height:1.75">Alongside writing and storytelling, David is studying Software Engineering and exploring how technology can become part of creative experiences — web development, interactive UI/UX, AI experiences, digital storytelling, and creative technology.</p>
+  </div>
+</section>
+
+<section>
+  <span class="sec-label reveal">Timeline</span>
+  <h2 class="sec-title reveal">The path so far</h2>
+  <div class="timeline">
+    <div class="t-item">
+      <div class="when">June 27, 2026</div>
+      <h4>Shadowbound begins</h4>
+      <p>The Black Heart opens on Wattpad.</p>
+    </div>
+    <div class="t-item">
+      <div class="when">August 4, 2026</div>
+      <h4>DA Noctis Studio & Noctis AI</h4>
+      <p>The studio and its guide are created.</p>
+    </div>
+    <div class="t-item">
+      <div class="when">Present</div>
+      <h4>Building · Writing · Learning</h4>
+      <p>Evolving the craft and the worlds.</p>
+    </div>
+    <div class="t-item">
+      <div class="when">Future</div>
+      <h4>More worlds. More stories.</h4>
+      <p>More experiences — still being written.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="final-cta reveal">
+    <h2>The story is still being written.</h2>
+    <p>And this is only the beginning.</p>
+    <div class="btns">
+      <a href="shadowbound.html" class="btn btn-primary">Explore Shadowbound</a>
+      <a href="index.html" class="btn btn-ghost">Meet Noctis</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><a href="index.html">← Return to DA Noctis Studio</a></p>
+  <p style="margin-top:.5rem">© 2026 DA Noctis Studio · David Augustine</p>
+</footer>
+</div>
+</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.body.style.overflow = 'hidden';
+  setTimeout(function(){
+    document.getElementById('cr-intro').classList.add('done');
+    document.getElementById('cr-main').classList.add('visible');
+    document.body.style.overflow = '';
+  }, reduce ? 300 : 3500);
+})();
+
+(function(){
+  var c = document.getElementById('cr-bg'), ctx = c.getContext('2d');
+  var w, h, pts = [];
+  function resize(){
+    w = c.width = innerWidth; h = c.height = innerHeight; pts = [];
+    var n = Math.min(Math.floor(w * h / 14000), 60);
+    for (var i = 0; i < n; i++) pts.push({
+      x: Math.random() * w, y: Math.random() * h,
+      r: Math.random() * 1.5 + .3, a: Math.random() * .32 + .1,
+      sp: .003 + Math.random() * .012, ph: Math.random() * 6.28,
+      gold: Math.random() > .86
+    });
+  }
+  resize(); addEventListener('resize', resize);
+  (function draw(){
+    ctx.clearRect(0, 0, w, h);
+    pts.forEach(function(p){
+      p.ph += p.sp;
+      var a = p.a + Math.sin(p.ph) * .14;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.gold ? 'rgba(212,175,55,' + a + ')' : 'rgba(180,160,255,' + a + ')';
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  })();
+})();
+
+var nav = document.getElementById('cr-nav');
+addEventListener('scroll', function(){ nav.classList.toggle('scrolled', scrollY > 30); });
+
+var obs = new IntersectionObserver(function(es){
+  es.forEach(function(e){ if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: .12, rootMargin: '0px 0px -24px 0px' });
+document.querySelectorAll('.reveal, .prog-item, .t-item').forEach(function(el){ obs.observe(el); });
+</script>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Studio / Behind the Craft | DA Noctis Studio</title>
+<meta name="description" content="Behind the craft at DA Noctis Studio — how ideas become writing, stories, and worlds. The philosophy and process of David Augustine."/>
+<meta name="author" content="David Augustine"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#030306;--bg2:#0a0a10;--purple:#7c3aed;--purple-soft:#a78bfa;
+  --purple-glow:rgba(124,58,237,.4);--gold:#d4af37;--gold-soft:#f0d78c;
+  --text:#f4f4f5;--muted:#9ca3af;--border:rgba(255,255,255,.07);--radius:18px;
+  --font:'Inter',system-ui,sans-serif;--serif:'Playfair Display',Georgia,serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;min-height:100vh}
+
+/* Intro */
+#st-intro{position:fixed;inset:0;z-index:9000;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1.1s ease,visibility 1.1s}
+#st-intro.done{opacity:0;visibility:hidden;pointer-events:none}
+.st-glow{position:absolute;width:50vmin;height:50vmin;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.4),transparent 70%);filter:blur(60px);opacity:0;animation:stGlow 1.8s ease .3s forwards}
+@keyframes stGlow{to{opacity:.75}}
+.st-mark{width:72px;height:72px;opacity:0;transform:scale(.85);animation:stMark 1.2s cubic-bezier(.22,1,.36,1) 1s forwards;position:relative;z-index:2}
+.st-mark svg{width:100%;height:100%;filter:drop-shadow(0 0 12px rgba(124,58,237,.5))}
+@keyframes stMark{to{opacity:1;transform:scale(1)}}
+.st-intro-title{margin-top:1.5rem;text-align:center;opacity:0;animation:stIn 1s ease 1.9s forwards;z-index:2}
+.st-intro-title .studio{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:.4rem}
+.st-intro-title h1{font-family:var(--serif);font-size:clamp(1.4rem,4vw,2rem);font-weight:600;letter-spacing:.06em;background:linear-gradient(180deg,#fff,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.st-intro-tag{margin-top:.85rem;font-size:clamp(.85rem,2.2vw,1rem);color:var(--muted);text-align:center;max-width:360px;opacity:0;animation:stIn 1s ease 2.5s forwards;z-index:2;font-style:italic}
+@keyframes stIn{to{opacity:1}}
+
+#st-main{opacity:0;transition:opacity 1s ease}
+#st-main.visible{opacity:1}
+#st-bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+.mist{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:1;opacity:.26}
+.mist-1{width:55vw;height:55vw;max-width:700px;top:-18%;left:-12%;background:radial-gradient(circle,rgba(124,58,237,.4),transparent 70%);animation:drift 38s ease-in-out infinite alternate}
+.mist-2{width:45vw;height:45vw;max-width:520px;bottom:-14%;right:-10%;background:radial-gradient(circle,rgba(91,33,182,.3),transparent 70%);animation:drift 44s ease-in-out infinite alternate-reverse;opacity:.2}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(6%,10%) scale(1.08)}}
+.content{position:relative;z-index:10}
+
+.st-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;background:rgba(3,3,6,.55);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border-bottom:1px solid transparent;transition:border .3s,background .3s}
+.st-nav.scrolled{border-bottom-color:var(--border);background:rgba(3,3,6,.9)}
+.st-nav a{color:var(--muted);text-decoration:none;font-size:.85rem;transition:color .25s}
+.st-nav a:hover{color:var(--text)}
+.st-nav .back{color:var(--gold-soft);font-weight:500}
+.st-nav .brand{font-size:.9rem;font-weight:600;color:var(--text);display:flex;align-items:center;gap:.5rem}
+.st-nav .brand svg{width:22px;height:22px}
+
+.hero{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7rem 1.5rem 3.5rem}
+.hero .label{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:.75rem}
+.hero h1{font-family:var(--serif);font-size:clamp(2.4rem,6vw,3.6rem);font-weight:600;letter-spacing:.06em;margin-bottom:1rem;background:linear-gradient(180deg,#fff,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero .statement{font-family:var(--serif);font-size:clamp(1.05rem,2.5vw,1.35rem);color:var(--text);max-width:520px;margin:0 auto 1.25rem;font-style:italic;line-height:1.5}
+.hero .support{color:var(--muted);max-width:480px;font-size:1.02rem;line-height:1.7}
+
+section{padding:4.5rem 1.5rem;max-width:1000px;margin:0 auto}
+.sec-label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--purple-soft);margin-bottom:.55rem;display:block}
+.sec-title{font-family:var(--serif);font-size:clamp(1.6rem,3.5vw,2.2rem);font-weight:600;margin-bottom:1rem}
+.sec-desc{color:var(--muted);max-width:540px;margin-bottom:2rem;font-size:1.02rem}
+
+.glass{background:rgba(12,12,18,.7);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;backdrop-filter:blur(12px)}
+.philosophy{text-align:center;padding:3rem 1.5rem}
+.philosophy .big{font-family:var(--serif);font-size:clamp(1.4rem,3.5vw,2rem);letter-spacing:.04em;margin:1.25rem 0;line-height:1.35;background:linear-gradient(180deg,#e9d5ff,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.philosophy p{color:var(--muted);max-width:520px;margin:0 auto;font-size:1.05rem;line-height:1.75}
+
+.craft-stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;margin-top:1.5rem}
+.stage{background:rgba(12,12,18,.65);border:1px solid var(--border);border-radius:14px;padding:1.25rem 1rem;text-align:center;opacity:0;transform:translateY(16px);transition:all .55s cubic-bezier(.22,1,.36,1)}
+.stage.visible{opacity:1;transform:translateY(0)}
+.stage:hover{border-color:rgba(167,139,250,.35);box-shadow:0 0 20px rgba(124,58,237,.1)}
+.stage .num{font-size:.7rem;letter-spacing:.12em;color:var(--gold-soft);margin-bottom:.4rem}
+.stage h3{font-size:.95rem;font-weight:600}
+
+.workspace{position:relative;padding:2.5rem 1.5rem;border-radius:20px;background:rgba(10,8,18,.8);border:1px solid var(--border);overflow:hidden;min-height:280px}
+.workspace::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,rgba(124,58,237,.12),transparent 60%);pointer-events:none}
+.ws-panel{position:relative;background:rgba(18,14,28,.7);border:1px solid rgba(167,139,250,.15);border-radius:12px;padding:1.25rem;max-width:320px;margin:0 auto;backdrop-filter:blur(8px)}
+.ws-panel .line{height:8px;background:rgba(255,255,255,.06);border-radius:4px;margin-bottom:.5rem}
+.ws-panel .line.short{width:60%}
+.ws-panel .line.mid{width:80%}
+.ws-cursor{display:inline-block;width:2px;height:14px;background:var(--purple-soft);margin-left:2px;animation:blink 1.1s step-end infinite;vertical-align:middle}
+@keyframes blink{50%{opacity:0}}
+.ws-note{position:absolute;font-size:.7rem;color:var(--muted);opacity:.5}
+.ws-note.n1{top:1.5rem;right:1.5rem;transform:rotate(6deg)}
+.ws-note.n2{bottom:2rem;left:1.5rem;transform:rotate(-4deg)}
+
+.two-sides{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+@media(max-width:700px){.two-sides{grid-template-columns:1fr}}
+.side-card{background:rgba(12,12,18,.7);border:1px solid var(--border);border-radius:20px;padding:1.85rem;backdrop-filter:blur(12px);transition:all .4s cubic-bezier(.22,1,.36,1)}
+.side-card:hover{transform:translateY(-4px);border-color:rgba(167,139,250,.4);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.side-card.world{background:rgba(10,8,20,.75);border-color:rgba(88,28,135,.3)}
+.side-card.world:hover{border-color:rgba(124,58,237,.45)}
+.side-card h3{font-family:var(--serif);font-size:1.35rem;margin-bottom:.35rem}
+.side-card .tag{font-size:.75rem;color:var(--gold-soft);letter-spacing:.08em;text-transform:uppercase;margin-bottom:1rem}
+.side-card ul{list-style:none;color:var(--muted);font-size:.92rem}
+.side-card li{padding:.35rem 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.side-card li:last-child{border:none}
+
+.timeline{position:relative;padding-left:2rem;max-width:560px}
+.timeline::before{content:'';position:absolute;left:7px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--purple),rgba(124,58,237,.08))}
+.t-step{position:relative;padding:1rem 0 1.6rem;opacity:0;transform:translateX(-10px);transition:opacity .6s,transform .6s}
+.t-step.visible{opacity:1;transform:translateX(0)}
+.t-step::before{content:'';position:absolute;left:-2rem;top:1.2rem;width:12px;height:12px;border-radius:50%;background:var(--purple);box-shadow:0 0 12px var(--purple);border:2px solid #0a0a10}
+.t-step h4{font-size:1.05rem;color:var(--gold-soft);margin-bottom:.3rem}
+.t-step p{font-size:.92rem;color:var(--muted)}
+
+.worlds{text-align:center}
+.worlds .big{font-family:var(--serif);font-size:clamp(1.2rem,2.8vw,1.55rem);margin:1rem auto 1.5rem;max-width:480px;line-height:1.5;color:var(--text)}
+.worlds .sb-link{display:inline-block;margin-top:1rem}
+
+.vision{text-align:center;padding:3rem 1.5rem}
+.vision .big{font-family:var(--serif);font-size:clamp(1.4rem,3.2vw,1.9rem);letter-spacing:.04em;margin:1rem 0 1.25rem;background:linear-gradient(180deg,#e9d5ff,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.vision p{color:var(--muted);max-width:500px;margin:0 auto;font-size:1.02rem;line-height:1.75}
+
+.final-cta{text-align:center;padding:3rem 2rem;background:rgba(12,12,18,.65);border:1px solid var(--border);border-radius:24px;backdrop-filter:blur(14px);position:relative;overflow:hidden}
+.final-cta::before{content:'';position:absolute;top:-40%;left:50%;transform:translateX(-50%);width:70%;height:70%;background:radial-gradient(ellipse,rgba(124,58,237,.22),transparent 70%);pointer-events:none}
+.final-cta h2{font-family:var(--serif);font-size:clamp(1.5rem,3vw,2rem);margin-bottom:.75rem;position:relative}
+.final-cta p{color:var(--muted);margin-bottom:1.75rem;position:relative}
+.btns{display:flex;gap:.85rem;flex-wrap:wrap;justify-content:center;position:relative}
+
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.8rem 1.55rem;border-radius:999px;font-size:.9rem;font-weight:500;text-decoration:none;transition:all .35s cubic-bezier(.22,1,.36,1);border:none;cursor:pointer;font-family:inherit}
+.btn-primary{background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff;box-shadow:0 4px 22px var(--purple-glow)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px var(--purple-glow)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:rgba(167,139,250,.4);background:rgba(124,58,237,.08)}
+.btn-disabled{opacity:.45;pointer-events:none;cursor:default}
+
+footer{border-top:1px solid var(--border);padding:2rem 1.5rem;text-align:center;color:var(--muted);font-size:.85rem}
+footer a{color:var(--gold-soft);text-decoration:none}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:600px){
+  .st-nav{padding:.9rem 1.15rem}
+  .hero{padding:6rem 1.2rem 2.5rem;min-height:60vh}
+  section{padding:3.25rem 1.15rem}
+  .craft-stages{grid-template-columns:repeat(3,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  #st-intro{transition:none}
+  .st-glow,.st-mark,.st-intro-title,.st-intro-tag{animation:none;opacity:1;transform:none}
+  .reveal,.stage,.t-step{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<!-- Studio Craft Mark SVG (inline for intro) -->
+<svg style="display:none" aria-hidden="true">
+  <symbol id="studio-mark" viewBox="0 0 64 64">
+    <!-- doorway frame -->
+    <path d="M18 52 V16 Q18 12 22 12 H42 Q46 12 46 16 V52" fill="none" stroke="#a78bfa" stroke-width="1.6"/>
+    <path d="M22 52 V20 H42 V52" fill="none" stroke="#a78bfa" stroke-width="1.2" opacity=".5"/>
+    <!-- quill -->
+    <path d="M28 40 L40 22 L42 24 L30 42 Z" fill="none" stroke="#f0d78c" stroke-width="1.3"/>
+    <path d="M28 40 L26 46" stroke="#f0d78c" stroke-width="1.2"/>
+    <!-- spark -->
+    <circle cx="40" cy="20" r="1.5" fill="#f0d78c"/>
+    <path d="M40 16 V18 M40 22 V24 M36 20 H38 M42 20 H44" stroke="#f0d78c" stroke-width="1" opacity=".8"/>
+  </symbol>
+</svg>
+
+<div id="st-intro">
+  <div class="st-glow"></div>
+  <div class="st-mark">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#studio-mark"/></svg>
+  </div>
+  <div class="st-intro-title">
+    <div class="studio">DA Noctis Studio</div>
+    <h1>STUDIO / BEHIND THE CRAFT</h1>
+  </div>
+  <p class="st-intro-tag">Where ideas become worlds, and words become something more.</p>
+</div>
+
+<div id="st-main">
+<canvas id="st-bg"></canvas>
+<div class="mist mist-1"></div>
+<div class="mist mist-2"></div>
+
+<div class="content">
+<nav class="st-nav" id="st-nav">
+  <a href="index.html" class="back">← DA Noctis Studio</a>
+  <span class="brand">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#studio-mark"/></svg>
+    Studio
+  </span>
+  <a href="services.html">Services</a>
+</nav>
+
+<header class="hero">
+  <div class="label">Behind the Craft</div>
+  <h1>STUDIO</h1>
+  <p class="statement">Where ideas become worlds, and words become something more.</p>
+  <p class="support">Every finished piece begins somewhere — with an idea, a question, a story, or simply the desire to say something that matters.</p>
+</header>
+
+<section>
+  <div class="glass philosophy reveal">
+    <span class="sec-label">The Philosophy</span>
+    <p class="big">WORDS ARE ONLY THE BEGINNING.</p>
+    <p>Great writing isn't simply about putting words together. It's about understanding an idea, finding its voice, and giving it somewhere to go.</p>
+  </div>
+</section>
+
+<section>
+  <span class="sec-label reveal">The Craft</span>
+  <h2 class="sec-title reveal">Turning ideas into something worth keeping</h2>
+  <p class="sec-desc reveal">Every piece begins as an idea. The craft is turning that idea into something worth keeping.</p>
+  <div class="craft-stages">
+    <div class="stage" style="transition-delay:.05s"><div class="num">01</div><h3>Idea</h3></div>
+    <div class="stage" style="transition-delay:.1s"><div class="num">02</div><h3>Research</h3></div>
+    <div class="stage" style="transition-delay:.15s"><div class="num">03</div><h3>Structure</h3></div>
+    <div class="stage" style="transition-delay:.2s"><div class="num">04</div><h3>Writing</h3></div>
+    <div class="stage" style="transition-delay:.25s"><div class="num">05</div><h3>Refinement</h3></div>
+    <div class="stage" style="transition-delay:.3s"><div class="num">06</div><h3>Delivery</h3></div>
+  </div>
+</section>
+
+<section>
+  <span class="sec-label reveal">The Workspace</span>
+  <h2 class="sec-title reveal">Every finished piece begins somewhere</h2>
+  <div class="workspace reveal">
+    <div class="ws-note n1">notes · drafts · ideas</div>
+    <div class="ws-note n2">clarity first</div>
+    <div class="ws-panel">
+      <div class="line mid"></div>
+      <div class="line"></div>
+      <div class="line short"></div>
+      <div class="line mid"></div>
+      <div class="line short"></div>
+      <p style="font-size:.8rem;color:var(--muted);margin-top:.75rem">The page is empty until the first word.<span class="ws-cursor"></span></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="sec-label reveal">Two Sides of the Studio</span>
+  <h2 class="sec-title reveal">Commercial craft and creative worlds</h2>
+  <div class="two-sides">
+    <div class="side-card reveal">
+      <h3>The Craft</h3>
+      <div class="tag">Professional writing</div>
+      <ul>
+        <li>SEO writing</li>
+        <li>Blog articles</li>
+        <li>Website content</li>
+        <li>Product descriptions</li>
+        <li>Brand storytelling</li>
+        <li>Long-form content</li>
+      </ul>
+    </div>
+    <div class="side-card world reveal">
+      <h3>The World</h3>
+      <div class="tag">Creative storytelling</div>
+      <ul>
+        <li>Creative writing</li>
+        <li>Story development</li>
+        <li>Character development</li>
+        <li>Worldbuilding</li>
+        <li>Fiction</li>
+        <li>Shadowbound: The Black Heart</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="sec-label reveal">From Idea → Final Word</span>
+  <h2 class="sec-title reveal">The creative process</h2>
+  <div class="timeline">
+    <div class="t-step"><h4>01 — Discuss</h4><p>Understand the idea, purpose, audience and direction.</p></div>
+    <div class="t-step"><h4>02 — Research</h4><p>Find the information and context needed to build something meaningful.</p></div>
+    <div class="t-step"><h4>03 — Build</h4><p>Write, structure and shape the piece.</p></div>
+    <div class="t-step"><h4>04 — Refine</h4><p>Review, improve and polish.</p></div>
+    <div class="t-step"><h4>05 — Deliver</h4><p>Present the finished work with clarity and intention.</p></div>
+  </div>
+</section>
+
+<section class="worlds">
+  <span class="sec-label reveal">From Words to Worlds</span>
+  <p class="big reveal">Writing can sell an idea. It can explain something. It can move someone.<br><br>And sometimes, it can create an entire world.</p>
+  <p class="reveal" style="color:var(--gold-soft);letter-spacing:.1em;font-size:.85rem;text-transform:uppercase;margin-bottom:1rem">Shadowbound: The Black Heart</p>
+  <a href="shadowbound.html" class="btn btn-primary reveal sb-link">Enter Shadowbound</a>
+</section>
+
+<section>
+  <div class="glass vision reveal">
+    <span class="sec-label">The Vision</span>
+    <p class="big">THIS IS ONLY THE BEGINNING.</p>
+    <p>DA Noctis Studio is being built as more than a writing service — it is a creative space where writing, technology and storytelling can exist together.</p>
+  </div>
+</section>
+
+<section>
+  <div class="final-cta reveal">
+    <h2>Welcome to the Studio.</h2>
+    <p>You've seen how the work is made.<br>Now let's make something worth reading.</p>
+    <div class="btns">
+      <a href="services.html" class="btn btn-primary">Start a Project</a>
+      <a href="creator.html" class="btn btn-ghost">Explore the Creator</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><a href="index.html">← Return to DA Noctis Studio</a></p>
+  <p style="margin-top:.5rem">© 2026 DA Noctis Studio · David Augustine</p>
+</footer>
+</div>
+</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.body.style.overflow = 'hidden';
+  setTimeout(function(){
+    document.getElementById('st-intro').classList.add('done');
+    document.getElementById('st-main').classList.add('visible');
+    document.body.style.overflow = '';
+  }, reduce ? 300 : 3600);
+})();
+
+(function(){
+  var c = document.getElementById('st-bg'), ctx = c.getContext('2d');
+  var w, h, pts = [];
+  function resize(){
+    w = c.width = innerWidth; h = c.height = innerHeight; pts = [];
+    var n = Math.min(Math.floor(w * h / 16000), 50);
+    for (var i = 0; i < n; i++) pts.push({
+      x: Math.random() * w, y: Math.random() * h,
+      r: Math.random() * 1.3 + .25, a: Math.random() * .28 + .08,
+      sp: .003 + Math.random() * .01, ph: Math.random() * 6.28,
+      gold: Math.random() > .9
+    });
+  }
+  resize(); addEventListener('resize', resize);
+  (function draw(){
+    ctx.clearRect(0, 0, w, h);
+    pts.forEach(function(p){
+      p.ph += p.sp;
+      var a = p.a + Math.sin(p.ph) * .12;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.gold ? 'rgba(212,175,55,' + a + ')' : 'rgba(180,160,255,' + a + ')';
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  })();
+})();
+
+var nav = document.getElementById('st-nav');
+addEventListener('scroll', function(){ nav.classList.toggle('scrolled', scrollY > 30); });
+
+var obs = new IntersectionObserver(function(es){
+  es.forEach(function(e){ if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: .12, rootMargin: '0px 0px -24px 0px' });
+document.querySelectorAll('.reveal, .stage, .t-step').forEach(function(el){ obs.observe(el); });
+</script>
+</body>
+</html>

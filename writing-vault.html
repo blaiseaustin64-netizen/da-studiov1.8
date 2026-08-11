@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Writing Vault | DA Noctis Studio</title>
+<meta name="description" content="Explore selected writing samples by David Augustine, including SEO articles, technology writing, product copy and creative work."/>
+<meta name="author" content="David Augustine"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#030306;--bg2:#0a0a10;--purple:#7c3aed;--purple-soft:#a78bfa;
+  --purple-glow:rgba(124,58,237,.4);--gold:#d4af37;--gold-soft:#f0d78c;
+  --gold-glow:rgba(212,175,55,.5);--text:#f4f4f5;--muted:#9ca3af;
+  --border:rgba(255,255,255,.07);--radius:18px;
+  --font:'Inter',system-ui,sans-serif;--serif:'Playfair Display',Georgia,serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;min-height:100vh}
+
+/* Intro */
+#vault-intro{position:fixed;inset:0;z-index:9000;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1s ease,visibility 1s}
+#vault-intro.done{opacity:0;visibility:hidden;pointer-events:none}
+.vi-mist{position:absolute;width:70vw;height:70vw;max-width:560px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.38),transparent 70%);filter:blur(70px);opacity:0;animation:viMist 1.6s ease .2s forwards}
+@keyframes viMist{to{opacity:.7}}
+.vi-line{width:0;height:1.5px;background:linear-gradient(90deg,transparent,var(--gold),var(--gold-soft),var(--gold),transparent);margin:1.25rem 0;opacity:0;animation:viLine 1.2s cubic-bezier(.22,1,.36,1) 1s forwards}
+@keyframes viLine{0%{width:0;opacity:0}15%{opacity:1}100%{width:min(240px,65vw);opacity:1}}
+.vi-title{font-family:var(--serif);font-size:clamp(1.7rem,5vw,2.5rem);font-weight:600;letter-spacing:.12em;text-align:center;opacity:0;transform:translateY(10px);animation:viIn 1s ease 1.8s forwards}
+.vi-title span{display:block;background:linear-gradient(180deg,#fff,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.vi-sub{margin-top:.75rem;font-size:clamp(.72rem,2vw,.85rem);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);opacity:0;animation:viIn 1s ease 2.3s forwards}
+@keyframes viIn{to{opacity:1;transform:translateY(0)}}
+
+#vault-main{opacity:0;transition:opacity 1s ease}
+#vault-main.visible{opacity:1}
+
+#vault-bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+.mist{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:1;opacity:.26}
+.mist-1{width:55vw;height:55vw;max-width:680px;top:-18%;left:-12%;background:radial-gradient(circle,rgba(124,58,237,.42),transparent 70%);animation:drift 36s ease-in-out infinite alternate}
+.mist-2{width:45vw;height:45vw;max-width:520px;bottom:-14%;right:-10%;background:radial-gradient(circle,rgba(91,33,182,.32),transparent 70%);animation:drift 42s ease-in-out infinite alternate-reverse;opacity:.2}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(6%,10%) scale(1.08)}}
+
+.content{position:relative;z-index:10}
+
+.v-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;background:rgba(3,3,6,.55);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border-bottom:1px solid transparent;transition:border .3s,background .3s}
+.v-nav.scrolled{border-bottom-color:var(--border);background:rgba(3,3,6,.9)}
+.v-nav a{color:var(--muted);text-decoration:none;font-size:.85rem;transition:color .25s}
+.v-nav a:hover{color:var(--text)}
+.v-nav .back{color:var(--gold-soft);font-weight:500}
+.v-nav .brand{font-size:.9rem;font-weight:600;color:var(--text)}
+
+.hero{min-height:48vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7rem 1.5rem 2.5rem}
+.hero h1{font-family:var(--serif);font-size:clamp(2.1rem,5.5vw,3.3rem);font-weight:600;letter-spacing:.08em;margin-bottom:.75rem;background:linear-gradient(180deg,#fff,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero .sub{color:var(--gold-soft);font-size:.95rem;letter-spacing:.1em;margin-bottom:1rem}
+.hero .support{color:var(--muted);max-width:480px;font-size:1.02rem}
+
+section{padding:3.5rem 1.5rem;max-width:1100px;margin:0 auto}
+.sec-label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--purple-soft);margin-bottom:.5rem;display:block}
+.sec-title{font-family:var(--serif);font-size:clamp(1.5rem,3.2vw,2.1rem);font-weight:600;margin-bottom:.85rem}
+
+.archive-intro{background:rgba(12,12,18,.7);border:1px solid var(--border);border-radius:var(--radius);padding:1.85rem;backdrop-filter:blur(12px);margin-bottom:2rem}
+.archive-intro p{color:var(--muted);font-size:1rem;line-height:1.7}
+
+.filters{display:flex;gap:.55rem;flex-wrap:nowrap;overflow-x:auto;padding-bottom:.5rem;margin-bottom:1.75rem;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filter-btn{flex:0 0 auto;padding:.55rem 1.1rem;border-radius:999px;border:1px solid var(--border);background:rgba(12,12,18,.6);color:var(--muted);font-size:.78rem;font-weight:500;letter-spacing:.06em;cursor:pointer;transition:all .3s;font-family:inherit;text-transform:uppercase}
+.filter-btn:hover{border-color:rgba(167,139,250,.35);color:var(--text)}
+.filter-btn.active{background:rgba(124,58,237,.18);border-color:rgba(167,139,250,.45);color:#e9d5ff;box-shadow:0 0 16px rgba(124,58,237,.2),inset 0 -1px 0 rgba(212,175,55,.25)}
+
+.featured{margin-bottom:2rem}
+.feat-card{background:rgba(14,10,28,.75);border:1px solid rgba(167,139,250,.28);border-radius:20px;padding:2rem;backdrop-filter:blur(14px);position:relative;overflow:hidden;cursor:pointer;transition:all .4s cubic-bezier(.22,1,.36,1)}
+.feat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold-soft),transparent);opacity:.5}
+.feat-card:hover{transform:translateY(-4px);border-color:rgba(167,139,250,.5);box-shadow:0 16px 48px rgba(0,0,0,.4),0 0 32px rgba(124,58,237,.12)}
+.feat-badge{display:inline-block;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-soft);border:1px solid rgba(212,175,55,.35);padding:.3rem .7rem;border-radius:999px;margin-bottom:1rem;font-weight:600}
+.feat-card .arch-num{font-size:.72rem;letter-spacing:.12em;color:var(--purple-soft);margin-bottom:.4rem}
+.feat-card .cat{font-size:.75rem;color:var(--gold-soft);letter-spacing:.08em;margin-bottom:.6rem;text-transform:uppercase}
+.feat-card h2{font-family:var(--serif);font-size:clamp(1.25rem,2.8vw,1.7rem);font-weight:600;margin-bottom:.75rem;line-height:1.3;transition:transform .35s}
+.feat-card:hover h2{transform:translateX(3px)}
+.feat-card .excerpt{color:var(--muted);font-size:.95rem;margin-bottom:1.25rem;line-height:1.65;max-width:640px}
+.feat-card .meta{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.feat-card .read-btn{margin-top:1.25rem;display:inline-flex;align-items:center;gap:.4rem;color:var(--gold-soft);font-size:.9rem;font-weight:500;transition:gap .3s}
+.feat-card:hover .read-btn{gap:.65rem}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem}
+.arch-card{background:rgba(12,12,18,.7);border:1px solid var(--border);border-radius:var(--radius);padding:1.6rem;backdrop-filter:blur(12px);cursor:pointer;transition:all .4s cubic-bezier(.22,1,.36,1);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.arch-card::after{content:'';position:absolute;top:0;left:-100%;width:55%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.04),transparent);pointer-events:none}
+.arch-card:hover{transform:translateY(-5px);border-color:rgba(124,58,237,.4);box-shadow:0 14px 40px rgba(0,0,0,.35),0 0 24px rgba(124,58,237,.08)}
+.arch-card:hover::after{animation:sweep .7s ease}
+@keyframes sweep{to{left:140%}}
+.arch-card .arch-num{font-size:.7rem;letter-spacing:.12em;color:var(--purple-soft);margin-bottom:.35rem}
+.arch-card .cat{font-size:.7rem;color:var(--gold-soft);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.55rem}
+.arch-card h3{font-size:1.08rem;font-weight:600;margin-bottom:.65rem;line-height:1.35;transition:transform .35s}
+.arch-card:hover h3{transform:translateX(2px)}
+.arch-card .excerpt{color:var(--muted);font-size:.88rem;line-height:1.6;flex:1;margin-bottom:1rem}
+.arch-card .foot{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--muted)}
+.arch-card .read-btn{color:var(--gold-soft);font-weight:500;font-size:.85rem;transition:gap .3s;display:inline-flex;gap:.3rem}
+.arch-card:hover .read-btn{gap:.5rem}
+.arch-card.hidden{display:none}
+
+.empty-state{text-align:center;padding:3rem 1.5rem;color:var(--muted);display:none}
+.empty-state.show{display:block}
+.empty-state h3{font-size:1.05rem;color:var(--text);margin-bottom:.4rem}
+.search-wrap{margin-bottom:1.5rem}
+.search-wrap input{width:100%;max-width:360px;padding:.7rem 1rem;border-radius:999px;border:1px solid var(--border);background:rgba(12,12,18,.7);color:var(--text);font-size:.9rem;font-family:inherit;outline:none;transition:border .3s}
+.search-wrap input:focus{border-color:rgba(167,139,250,.4)}
+.search-wrap input::placeholder{color:var(--muted)}
+
+.continues{text-align:center;padding:2.5rem 1.5rem;color:var(--muted)}
+.continues h3{font-family:var(--serif);font-size:1.2rem;color:var(--purple-soft);margin-bottom:.4rem}
+
+.cta-panel{text-align:center;padding:2.75rem 2rem;background:rgba(12,12,18,.65);border:1px solid var(--border);border-radius:22px;backdrop-filter:blur(12px);position:relative;overflow:hidden;margin:2rem auto;max-width:640px}
+.cta-panel::before{content:'';position:absolute;top:-40%;left:50%;transform:translateX(-50%);width:70%;height:70%;background:radial-gradient(ellipse,rgba(124,58,237,.22),transparent 70%);pointer-events:none}
+.cta-panel h2{font-family:var(--serif);font-size:clamp(1.35rem,2.8vw,1.75rem);margin-bottom:.6rem;position:relative}
+.cta-panel p{color:var(--muted);margin-bottom:1.5rem;position:relative}
+
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.8rem 1.55rem;border-radius:999px;font-size:.9rem;font-weight:500;text-decoration:none;transition:all .35s cubic-bezier(.22,1,.36,1);border:none;cursor:pointer;font-family:inherit;position:relative;overflow:hidden}
+.btn-primary{background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff;box-shadow:0 4px 22px var(--purple-glow)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px var(--purple-glow)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:rgba(167,139,250,.4);background:rgba(124,58,237,.08)}
+
+footer{border-top:1px solid var(--border);padding:2rem 1.5rem;text-align:center;color:var(--muted);font-size:.85rem}
+footer a{color:var(--gold-soft);text-decoration:none}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* Reading view */
+#reader{position:fixed;inset:0;z-index:9500;background:rgba(3,2,8,.94);backdrop-filter:blur(16px);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#reader.open{opacity:1;visibility:visible}
+.progress-bar{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--purple),var(--gold-soft));z-index:9600;transition:width .1s linear}
+.reader-inner{max-width:720px;margin:0 auto;padding:4.5rem 1.4rem 5rem}
+.reader-back{display:inline-flex;align-items:center;gap:.4rem;color:var(--gold-soft);text-decoration:none;font-size:.88rem;margin-bottom:1.75rem;background:none;border:none;cursor:pointer;font-family:inherit;padding:0}
+.reader-back:hover{color:var(--gold)}
+.reader-meta{margin-bottom:1.5rem}
+.reader-meta .arch{font-size:.72rem;letter-spacing:.12em;color:var(--purple-soft);margin-bottom:.35rem}
+.reader-meta .cat{font-size:.75rem;color:var(--gold-soft);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.6rem}
+.reader-meta h1{font-family:var(--serif);font-size:clamp(1.45rem,3.5vw,2.1rem);font-weight:600;line-height:1.3;margin-bottom:.75rem}
+.reader-meta .by{font-size:.88rem;color:var(--muted)}
+.reader-meta .by strong{color:var(--text);font-weight:500}
+.reader-divider{width:48px;height:1.5px;background:var(--gold);margin:1.25rem 0 1.75rem;opacity:.7}
+.article-body{font-size:1.05rem;line-height:1.8;color:#d4d4d8}
+.article-body p{margin-bottom:1.15rem}
+.article-body h2{font-family:var(--serif);font-size:1.25rem;color:var(--text);margin:2rem 0 .9rem;font-weight:600}
+.article-body h3{font-size:1.05rem;color:var(--gold-soft);margin:1.5rem 0 .6rem;font-weight:600}
+.article-body ul,.article-body ol{margin:0 0 1.15rem 1.25rem}
+.article-body li{margin-bottom:.4rem}
+.article-body strong{color:var(--text);font-weight:600}
+.entry-complete{text-align:center;margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border)}
+.entry-complete .label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--purple-soft);margin-bottom:.75rem}
+.entry-complete .sig{font-family:var(--serif);font-size:1.05rem;margin-bottom:.25rem}
+.entry-complete .studio{font-size:.82rem;color:var(--gold-soft);letter-spacing:.08em}
+.reader-actions{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;margin-top:1.75rem}
+.related{margin-top:2.5rem}
+.related h3{font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;text-align:center}
+.related-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:520px){.related-grid{grid-template-columns:1fr}}
+
+@media(max-width:600px){
+  .v-nav{padding:.9rem 1.15rem}
+  .hero{padding:6rem 1.2rem 2rem}
+  section{padding:2.75rem 1.15rem}
+  .feat-card{padding:1.5rem}
+  .reader-inner{padding:3.5rem 1.15rem 4rem}
+  .article-body{font-size:1rem}
+}
+@media(prefers-reduced-motion:reduce){
+  #vault-intro{transition:none}
+  .vi-mist,.vi-line,.vi-title,.vi-sub{animation:none;opacity:1;transform:none;width:min(240px,65vw)}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<div id="vault-intro">
+  <div class="vi-mist"></div>
+  <div class="vi-line"></div>
+  <div class="vi-title"><span>WRITING</span><span>VAULT</span></div>
+  <div class="vi-sub">Words written with purpose.</div>
+</div>
+
+<div id="vault-main">
+<canvas id="vault-bg"></canvas>
+<div class="mist mist-1"></div>
+<div class="mist mist-2"></div>
+
+<div class="content">
+<nav class="v-nav" id="v-nav">
+  <a href="index.html" class="back">← DA Noctis Studio</a>
+  <span class="brand">Writing Vault</span>
+  <a href="services.html">Services</a>
+</nav>
+
+<header class="hero">
+  <h1>WRITING VAULT</h1>
+  <p class="sub">Selected works from DA Noctis Studio</p>
+  <p class="support">Articles. Stories. Ideas. Words crafted with purpose.</p>
+</header>
+
+<section>
+  <div class="archive-intro reveal">
+    <span class="sec-label">The Archive</span>
+    <p>A collection of selected writing created by David Augustine through DA Noctis Studio.</p>
+  </div>
+
+  <div class="search-wrap reveal">
+    <input type="search" id="vault-search" placeholder="Search the archive..." aria-label="Search archive"/>
+  </div>
+
+  <div class="filters reveal" role="tablist" aria-label="Filter by category">
+    <button type="button" class="filter-btn active" data-filter="all">All</button>
+    <button type="button" class="filter-btn" data-filter="seo">SEO</button>
+    <button type="button" class="filter-btn" data-filter="tech">Tech</button>
+    <button type="button" class="filter-btn" data-filter="lifestyle">Lifestyle</button>
+    <button type="button" class="filter-btn" data-filter="creative">Creative</button>
+    <button type="button" class="filter-btn" data-filter="brand">Brand</button>
+  </div>
+
+  <!-- Featured -->
+  <div class="featured reveal" id="featured-wrap">
+    <article class="feat-card" data-id="004" data-cats="tech seo" data-search="samsung galaxy s24 nigeria flagship phone computer village">
+      <span class="feat-badge">Featured Entry</span>
+      <div class="arch-num">ARCHIVE 004</div>
+      <div class="cat">Technology / SEO</div>
+      <h2>The Samsung Galaxy S24 in Nigeria: Is It Still Worth Your Money in 2026?</h2>
+      <p class="excerpt">Two years after launch, the Galaxy S24 remains one of the most discussed flagship phones among Nigerian buyers.</p>
+      <div class="meta"><span>David Augustine</span><span>·</span><span>6–8 min read</span></div>
+      <div class="read-btn">Read Featured Entry →</div>
+    </article>
+  </div>
+
+  <div class="grid" id="archive-grid">
+    <article class="arch-card reveal" data-id="001" data-cats="lifestyle" data-search="productivity habits priorities time blocks focus">
+      <div class="arch-num">ARCHIVE 001</div>
+      <div class="cat">Lifestyle</div>
+      <h3>7 Simple Ways to Improve Your Productivity Every Day</h3>
+      <p class="excerpt">Being productive doesn't always mean working longer hours. Small changes to your routine can make a noticeable difference.</p>
+      <div class="foot"><span>4–5 min read</span><span class="read-btn">Read Entry →</span></div>
+    </article>
+
+    <article class="arch-card reveal" data-id="002" data-cats="tech" data-search="honor magic8 pro smartphone camera battery flagship">
+      <div class="arch-num">ARCHIVE 002</div>
+      <div class="cat">Technology / Product</div>
+      <h3>HONOR MAGIC8 PRO</h3>
+      <p class="excerpt">The HONOR Magic8 Pro is built to handle almost everything — from photography and entertainment to demanding everyday performance.</p>
+      <div class="foot"><span>4–5 min read</span><span class="read-btn">Read Entry →</span></div>
+    </article>
+
+    <article class="arch-card reveal" data-id="003" data-cats="creative brand" data-search="shoe sneakers statement confidence step chapter">
+      <div class="arch-num">ARCHIVE 003</div>
+      <div class="cat">Creative / Product Copy</div>
+      <h3>Step Into Your Next Chapter</h3>
+      <p class="excerpt">Designed for movement, built for comfort, and finished with a style that refuses to go unnoticed.</p>
+      <div class="foot"><span>2 min read</span><span class="read-btn">Read Entry →</span></div>
+    </article>
+  </div>
+
+  <div class="empty-state" id="empty-state">
+    <h3>Nothing in this category yet.</h3>
+    <p>The archive is still growing.</p>
+  </div>
+</section>
+
+<section class="continues reveal">
+  <h3>The Archive Continues</h3>
+  <p>More work will be added to the vault over time.</p>
+</section>
+
+<section>
+  <div class="cta-panel reveal">
+    <h2>Have a project in mind?</h2>
+    <p>If you like what you see, let's create something worth reading.</p>
+    <a href="services.html" class="btn btn-primary">Work With David</a>
+  </div>
+</section>
+
+<footer>
+  <p><a href="index.html">← Return to DA Noctis Studio</a></p>
+  <p style="margin-top:.5rem">© 2026 DA Noctis Studio · David Augustine</p>
+</footer>
+</div>
+</div>
+
+<!-- Reader -->
+<div id="reader" role="dialog" aria-modal="true" aria-label="Article reader">
+  <div class="progress-bar" id="progress-bar"></div>
+  <div class="reader-inner">
+    <button type="button" class="reader-back" id="reader-back">← Back to the Vault</button>
+    <header class="reader-meta">
+      <div class="arch" id="r-arch"></div>
+      <div class="cat" id="r-cat"></div>
+      <h1 id="r-title"></h1>
+      <p class="by">Written by <strong>David Augustine</strong> · <span id="r-time"></span></p>
+    </header>
+    <div class="reader-divider"></div>
+    <div class="article-body" id="r-body"></div>
+    <div class="entry-complete">
+      <div class="label">Entry Complete</div>
+      <div class="sig">Written by David Augustine</div>
+      <div class="studio">DA NOCTIS STUDIO</div>
+      <div class="reader-actions">
+        <button type="button" class="btn btn-ghost" id="reader-back-2">← Back to the Vault</button>
+        <a href="services.html" class="btn btn-primary">Explore Services</a>
+      </div>
+    </div>
+    <div class="related" id="related-wrap">
+      <h3>Explore Another Entry</h3>
+      <div class="related-grid" id="related-grid"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Articles — exact content from brief */
+var ARTICLES = {
+  '001': {
+    arch: 'ARCHIVE 001',
+    cat: 'Lifestyle',
+    title: '7 Simple Ways to Improve Your Productivity Every Day',
+    time: '4–5 min read',
+    cats: 'lifestyle',
+    html: `
+<p>Being productive doesn't always mean working longer hours. In many cases, productivity comes down to working smarter, managing your attention, and creating habits that make your day easier to control.</p>
+<p>Whether you're a student, freelancer, entrepreneur, or professional, small changes to your routine can make a noticeable difference.</p>
+<p>Here are seven simple ways to improve your productivity every day.</p>
+<h2>1. Start Your Day With Clear Priorities</h2>
+<p>Before jumping into tasks, decide what actually needs to get done.</p>
+<p>Choose your top three priorities for the day and focus on completing those first. A long to-do list can feel overwhelming, while a short list gives you a clear direction.</p>
+<p>Ask yourself:</p>
+<p><strong>"What three things would make today successful if I completed them?"</strong></p>
+<p>Start there.</p>
+<h2>2. Break Large Tasks Into Smaller Steps</h2>
+<p>Large projects often feel difficult because we look at the entire task at once.</p>
+<p>Instead, break the project into smaller actions.</p>
+<p>For example, rather than writing "finish my website," your list could include:</p>
+<ul>
+<li>Create the homepage</li>
+<li>Write the About section</li>
+<li>Add portfolio samples</li>
+<li>Test the mobile layout</li>
+<li>Review the final design</li>
+</ul>
+<p>Smaller steps make progress easier to see and easier to maintain.</p>
+<h2>3. Remove Distractions</h2>
+<p>Your environment has a major effect on your concentration.</p>
+<p>Put unnecessary notifications on silent, close apps you're not using, and keep your workspace organized.</p>
+<p>If you're working from your phone, consider using Do Not Disturb while completing important tasks.</p>
+<p>Even a few uninterrupted minutes can be more valuable than an hour filled with constant distractions.</p>
+<h2>4. Use Time Blocks</h2>
+<p>Instead of working whenever you feel motivated, give your tasks specific time periods.</p>
+<p>For example:</p>
+<p>9:00–10:00 — Writing<br>10:00–10:15 — Break<br>10:15–11:15 — Research<br>11:15–11:30 — Review</p>
+<p>Time blocking gives your day structure and makes it easier to stay focused.</p>
+<h2>5. Take Real Breaks</h2>
+<p>Productivity isn't about working continuously.</p>
+<p>Your brain needs time to recover.</p>
+<p>Stand up, stretch, drink some water, take a short walk, or simply step away from your screen for a few minutes.</p>
+<p>A good break can help you return to your work with better concentration.</p>
+<h2>6. Avoid Multitasking</h2>
+<p>Trying to do several things simultaneously can make simple tasks take longer.</p>
+<p>Instead, focus on one important task at a time.</p>
+<p>If you're writing an article, write.</p>
+<p>If you're researching, research.</p>
+<p>If you're editing, edit.</p>
+<p>Give your attention to the task in front of you before moving to the next one.</p>
+<h2>7. Review Your Day</h2>
+<p>At the end of the day, spend a few minutes looking back at what you accomplished.</p>
+<p>Ask yourself:</p>
+<ul>
+<li>What did I complete?</li>
+<li>What slowed me down?</li>
+<li>What should I improve tomorrow?</li>
+</ul>
+<p>This simple habit helps you understand your working patterns and continuously improve your productivity.</p>
+<h2>Final Thoughts</h2>
+<p>Improving productivity doesn't require a complicated system.</p>
+<p>Start by choosing clear priorities, breaking large projects into smaller steps, eliminating distractions, and giving yourself enough time to rest.</p>
+<p>The goal isn't to become busy.</p>
+<p>The goal is to make your time count.</p>
+<p>Small improvements repeated consistently can eventually become powerful habits.</p>`
+  },
+  '002': {
+    arch: 'ARCHIVE 002',
+    cat: 'Technology / Product Writing',
+    title: 'HONOR MAGIC8 PRO',
+    time: '4–5 min read',
+    cats: 'tech',
+    html: `
+<p>Some smartphones are built to do one thing exceptionally well.</p>
+<p>The HONOR Magic8 Pro is built to handle almost everything.</p>
+<p>From capturing the details of a night-time cityscape to powering through demanding games, streaming, photography, work, and everyday entertainment, the Magic8 Pro combines flagship performance with a design made for modern life.</p>
+<h2>See More. Even in the Dark.</h2>
+<p>At the heart of the experience is HONOR's Ultra Night Camera System.</p>
+<p>The 200MP Ultra Night Telephoto Camera features a large 1/1.4-inch sensor, 3.7× optical zoom, and up to 200× digital zoom, while the 50MP Ultra Night Main Camera adds a large 1/1.3-inch sensor and optical image stabilization.</p>
+<p>Whether you're photographing distant details, portraits, or scenes after sunset, the Magic8 Pro is designed to bring more of the moment into focus.</p>
+<h2>A Display That Adapts to You</h2>
+<p>The 6.71-inch AI Eye Comfort Display combines an adaptive refresh rate of up to 120Hz with HDR peak brightness of up to 6,000 nits.</p>
+<p>From scrolling through your favorite apps to watching movies or playing demanding games, the display is designed to keep everything smooth, vivid, and immersive. HONOR also incorporates multiple eye-comfort technologies, including 4320Hz PWM dimming and AI-powered display features.</p>
+<h2>Power for the Day — and Beyond</h2>
+<p>Inside is a 6,270mAh silicon-carbon battery, supported by 100W wired HONOR SuperCharge and 80W wireless SuperCharge.</p>
+<p>That means less time waiting beside a charger and more time doing what you actually want to do.</p>
+<p>Work. Create. Stream. Play. Repeat.</p>
+<h2>Flagship Performance</h2>
+<p>Powered by the Snapdragon 8 Elite Gen 5 Mobile Platform, the Magic8 Pro is designed for demanding everyday performance.</p>
+<p>Its GPU-NPU AI technology can enhance high-load gaming with AI super-resolution and frame-generation technology, giving the phone the power to handle serious gaming without turning it into a phone built only for gamers.</p>
+<h2>Built for Real Life</h2>
+<p>The Magic8 Pro combines flagship performance with durability, featuring IP68, IP69, and IP69K ratings for water and dust resistance, alongside SGS 5-Star Drop Resistance certification for screen durability.</p>
+<p>And with its premium finishes—including Black, Sky Cyan, and Sunrise Gold—the phone doesn't just perform like a flagship.</p>
+<p>It looks the part.</p>
+<h2>HONOR MAGIC8 PRO</h2>
+<p>Power when you need it.<br>Precision when it matters.<br>Elegance wherever you go.</p>
+<p><strong>Beyond the ordinary.</strong></p>`
+  },
+  '003': {
+    arch: 'ARCHIVE 003',
+    cat: 'Creative / Product Description',
+    title: 'Step Into Your Next Chapter',
+    time: '2 min read',
+    cats: 'creative brand',
+    html: `
+<p><strong>Not just a shoe. A statement.</strong></p>
+<p>Every step says something.</p>
+<p>Make yours say confidence.</p>
+<p>Designed for movement, built for comfort, and finished with a style that refuses to go unnoticed, these sneakers are made for the moments that matter—from the first step out the door to the last step of the night.</p>
+<p>Whether you're chasing goals, exploring the city, or simply defining your own style, don't just follow the path.</p>
+<p>Walk your own.</p>
+<p>Comfort. Confidence. Character.</p>
+<p>Your journey starts from the ground up.</p>
+<p><strong>Step in. Stand out. Keep moving.</strong></p>`
+  },
+  '004': {
+    arch: 'ARCHIVE 004',
+    cat: 'Technology / SEO',
+    title: 'The Samsung Galaxy S24 in Nigeria: Is It Still Worth Your Money in 2026?',
+    time: '6–8 min read',
+    cats: 'tech seo',
+    featured: true,
+    html: `
+<p>Walk through Computer Village on any given afternoon, and you'll hear the same question on repeat: "Should I go for the S24, or wait for something newer?" It's a fair question. For most Nigerians, a smartphone in this price bracket isn't an impulse buy — it's a decision that gets weighed against rent, data subscriptions, and everything else competing for the same naira. Two years after launch, the Galaxy S24 is still one of the most asked-about phones in the country, and for good reason.</p>
+<h2>A Flagship That Refuses to Age Quietly</h2>
+<p>The Galaxy S24 launched with a 6.2-inch Dynamic AMOLED 2X display running at up to 120Hz, a design built for one-handed use, and a chipset split that matters more than most buyers realize: the Snapdragon 8 Gen 3 for markets like the US, and the Exynos 2400 for global units, including most of what circulates in Nigeria. If you're chasing raw gaming performance — especially for titles like Call of Duty Mobile — the Snapdragon variant is the one worth hunting for. It handles sustained load with less thermal throttling, which translates to smoother frame rates during long sessions.</p>
+<p>Samsung backs the S24 with up to seven years of software and security updates, a commitment that still outpaces most competitors in this price range. For Nigerian buyers who tend to hold onto a phone for three, four, even five years before upgrading, that's not a marketing footnote — it's the difference between a device that ages gracefully and one that's obsolete in eighteen months.</p>
+<h2>What It Actually Costs in Nigeria</h2>
+<p>Pricing has settled into a fairly wide range depending on condition and source. Brand new units typically sell between ₦1,050,000 and ₦1,350,000 depending on storage and availability. For buyers working with a tighter budget, UK-used units have become the more practical route: 128GB variants generally fall between ₦380,000 and ₦450,000, with total pricing across storage options and condition landing between ₦380,000 and ₦500,000.</p>
+<p>That gap — over ₦600,000 between new and UK-used — is exactly why the used market has exploded in Nigeria. Buyers aren't compromising much on performance; they're compromising on box freshness. The advice that matters most here isn't about price at all: buy from a source that lets you verify IMEI status, battery health, and network compatibility before money changes hands. A cheap S24 with a swapped screen or a locked bootloader isn't a deal — it's a problem you haven't discovered yet.</p>
+<h2>Living With It: Nigeria-Specific Realities</h2>
+<p>Camera performance stands out most in low light, which matters in a country where a huge share of photography happens after dark — birthday parties, church events, evening hangouts under unreliable street lighting. The S24 handles these scenes with noticeably less grain than older Samsung generations.</p>
+<p>Battery life is the other Nigeria-specific test. Grid power isn't guaranteed, and a phone that can't survive a full workday without hunting for an outlet is a liability, not a flagship. The S24's 4000mAh cell comfortably covers a standard day of calls, browsing, and social media; heavy users running GPS, streaming, or extended gaming sessions will likely want a midday top-up, though nothing dramatic.</p>
+<p>Network compatibility is generally not a concern — the device supports the 5G and 4G LTE bands deployed by Nigeria's major carriers, so buyers don't need to worry about being locked out of local networks regardless of where the unit originated.</p>
+<h2>Who Should Actually Buy This</h2>
+<p>The S24 makes the most sense for three kinds of buyers: content creators who need a phone that can shoot broadcast-quality video for YouTube or Reels without a separate camera rig, mobile gamers who want flagship-grade performance without paying Ultra-tier prices, and anyone upgrading from a Galaxy S21 or an aging iPhone who wants several years of runway before their next upgrade.</p>
+<p>If you fall outside those categories — casual use, light browsing, the occasional photo — you may be paying flagship money for headroom you'll never use. That's not a knock on the phone; it's just honest budgeting.</p>
+<h2>The Bottom Line</h2>
+<p>The Galaxy S24 has aged into an unusual position: no longer the newest thing on the shelf, but still one of the most sensible flagship purchases available in the Nigerian market. Between the long software support window, dependable battery life, and a used-market price that undercuts the new unit by more than half, it remains a phone worth the conversation — as long as you buy carefully and verify before you pay.</p>
+<p><em>Written by David Augustine — DA Noctis Studio</em></p>`
+  }
+};
+
+/* Intro */
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.body.style.overflow = 'hidden';
+  setTimeout(function(){
+    document.getElementById('vault-intro').classList.add('done');
+    document.getElementById('vault-main').classList.add('visible');
+    document.body.style.overflow = '';
+  }, reduce ? 400 : 3400);
+})();
+
+/* Particles */
+(function(){
+  var c = document.getElementById('vault-bg'), ctx = c.getContext('2d');
+  var w, h, pts = [];
+  function resize(){
+    w = c.width = innerWidth; h = c.height = innerHeight; pts = [];
+    var n = Math.min(Math.floor(w * h / 16000), 55);
+    for (var i = 0; i < n; i++) pts.push({
+      x: Math.random() * w, y: Math.random() * h,
+      r: Math.random() * 1.4 + .3, a: Math.random() * .3 + .08,
+      sp: .003 + Math.random() * .01, ph: Math.random() * 6.28,
+      gold: Math.random() > .88
+    });
+  }
+  resize(); addEventListener('resize', resize);
+  (function draw(){
+    ctx.clearRect(0, 0, w, h);
+    pts.forEach(function(p){
+      p.ph += p.sp; var a = p.a + Math.sin(p.ph) * .15;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.gold ? 'rgba(212,175,55,' + a + ')' : 'rgba(180,160,255,' + a + ')';
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  })();
+})();
+
+/* Nav */
+var nav = document.getElementById('v-nav');
+addEventListener('scroll', function(){ nav.classList.toggle('scrolled', scrollY > 30); });
+
+/* Reveals */
+var obs = new IntersectionObserver(function(es){
+  es.forEach(function(e){ if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: .12, rootMargin: '0px 0px -20px 0px' });
+document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
+
+/* Filter + search */
+var currentFilter = 'all';
+var searchQ = '';
+function applyFilter(){
+  var cards = document.querySelectorAll('.arch-card, .feat-card');
+  var visible = 0;
+  cards.forEach(function(card){
+    var cats = (card.dataset.cats || '').toLowerCase();
+    var search = ((card.dataset.search || '') + ' ' + (card.textContent || '')).toLowerCase();
+    var matchFilter = currentFilter === 'all' || cats.indexOf(currentFilter) >= 0;
+    var matchSearch = !searchQ || search.indexOf(searchQ) >= 0;
+    var show = matchFilter && matchSearch;
+    if (card.classList.contains('feat-card')) {
+      document.getElementById('featured-wrap').style.display = show ? '' : 'none';
+      if (show) visible++;
+    } else {
+      card.classList.toggle('hidden', !show);
+      if (show) visible++;
+    }
+  });
+  var empty = document.getElementById('empty-state');
+  empty.classList.toggle('show', visible === 0);
+  empty.querySelector('h3').textContent = searchQ ? 'Nothing found in the archive.' : 'Nothing in this category yet.';
+  empty.querySelector('p').textContent = searchQ ? 'Try another phrase.' : 'The archive is still growing.';
+}
+document.querySelectorAll('.filter-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.filter-btn').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    applyFilter();
+  });
+});
+document.getElementById('vault-search').addEventListener('input', function(e){
+  searchQ = e.target.value.trim().toLowerCase();
+  applyFilter();
+});
+
+/* Reader */
+var reader = document.getElementById('reader');
+var progressBar = document.getElementById('progress-bar');
+function openArticle(id){
+  var a = ARTICLES[id];
+  if (!a) return;
+  document.getElementById('r-arch').textContent = a.arch + (a.featured ? ' · Featured Entry' : '');
+  document.getElementById('r-cat').textContent = a.cat;
+  document.getElementById('r-title').textContent = a.title;
+  document.getElementById('r-time').textContent = a.time;
+  document.getElementById('r-body').innerHTML = a.html;
+  // related
+  var rel = document.getElementById('related-grid');
+  rel.innerHTML = '';
+  Object.keys(ARTICLES).filter(function(k){ return k !== id; }).slice(0, 2).forEach(function(k){
+    var o = ARTICLES[k];
+    var el = document.createElement('article');
+    el.className = 'arch-card';
+    el.style.opacity = '1';
+    el.innerHTML = '<div class="arch-num">' + o.arch + '</div><div class="cat">' + o.cat + '</div><h3>' + o.title + '</h3><div class="foot"><span></span><span class="read-btn">Read Entry →</span></div>';
+    el.addEventListener('click', function(){ openArticle(k); reader.scrollTop = 0; });
+    rel.appendChild(el);
+  });
+  reader.classList.add('open');
+  reader.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+  progressBar.style.width = '0%';
+}
+function closeReader(){
+  reader.classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('reader-back').addEventListener('click', closeReader);
+document.getElementById('reader-back-2').addEventListener('click', closeReader);
+document.querySelectorAll('.arch-card, .feat-card').forEach(function(card){
+  card.addEventListener('click', function(){ openArticle(card.dataset.id); });
+});
+reader.addEventListener('scroll', function(){
+  var max = reader.scrollHeight - reader.clientHeight;
+  var pct = max > 0 ? (reader.scrollTop / max) * 100 : 0;
+  progressBar.style.width = Math.min(100, pct) + '%';
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && reader.classList.contains('open')) closeReader();
+});
+</script>
+</body>
+</html>
